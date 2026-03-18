@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────
+   Google Fonts — loaded via next/font in layout.tsx
+   Playfair Display (display serif) + DM Sans (UI sans)
+   ───────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --font-playfair: 'Playfair Display', Georgia, serif;
+    --font-dm-sans:  'DM Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-stone-dark bg-white;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  h1, h2, h3 { @apply font-display; }
+  h4, h5, h6 { @apply font-sans font-semibold; }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest;
+  }
+
+  img { max-width: 100%; height: auto; }
+
+  ::selection {
+    background-color: #2D5A27;
+    color: #fff;
+  }
+
+  /* Smooth scroll offset for sticky header */
+  :target { scroll-margin-top: 80px; }
+}
+
+@layer components {
+  /* ─── Container ──────────────────────────────────── */
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10;
+  }
+
+  /* ─── Section spacing ────────────────────────────── */
+  .section-py    { @apply py-16 md:py-20 lg:py-24; }
+  .section-py-lg { @apply py-20 md:py-28 lg:py-32; }
+  .section-py-xl { @apply py-24 md:py-32 lg:py-40; }
+
+  /* ─── Small-caps eyebrow label ───────────────────── */
+  .label-caps {
+    @apply font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-forest;
+  }
+
+  /* Label with a short rule preceding it */
+  .label-ruled {
+    @apply label-caps flex items-center gap-3;
+  }
+  .label-ruled::before {
+    content: '';
+    @apply block h-px w-6 bg-forest flex-shrink-0;
+  }
+
+  /* Label variants for dark backgrounds */
+  .label-caps-light  { @apply label-caps  text-forest-muted; }
+  .label-ruled-light {
+    @apply label-caps-light flex items-center gap-3;
+  }
+  .label-ruled-light::before {
+    content: '';
+    @apply block h-px w-6 bg-forest-muted flex-shrink-0;
+  }
+
+  /* ─── Divider ────────────────────────────────────── */
+  .divider { @apply border-t border-stone-mid; }
+
+  /* ─── Animated underline links ───────────────────── */
+  .link-underline {
+    @apply relative inline-block
+           after:absolute after:bottom-0 after:left-0 after:h-px
+           after:w-0 after:bg-forest after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+  .link-underline-white {
+    @apply relative inline-block
+           after:absolute after:bottom-0 after:left-0 after:h-px
+           after:w-0 after:bg-white/50 after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  /* ─── Grain noise texture overlay ───────────────── */
+  /* Add class="grain relative" to any dark section container.
+     The ::after layer adds subtle photographic noise for depth. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+@layer utilities {
+  /* ─── Scroll reveal (IntersectionObserver in ScrollReveal.tsx) ─ */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-5 transition-all duration-700 ease-smooth;
+  }
+  .animate-on-scroll.is-visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* ─── Staggered entrance delays ─────────────────── */
+  .stagger-children > *:nth-child(1) { transition-delay: 0ms;   }
+  .stagger-children > *:nth-child(2) { transition-delay: 80ms;  }
+  .stagger-children > *:nth-child(3) { transition-delay: 160ms; }
+  .stagger-children > *:nth-child(4) { transition-delay: 240ms; }
+  .stagger-children > *:nth-child(5) { transition-delay: 320ms; }
+
+  /* ─── Hide scrollbar (services sticky nav) ──────── */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ─── Text wrapping ──────────────────────────────── */
+  .text-balance { text-wrap: balance; }
+}
